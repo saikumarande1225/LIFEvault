@@ -1,0 +1,173 @@
+@baseUrl = http://localhost:5274
+@accessToken = {{lifeVaultAccessToken}}
+@documentId = 00000000-0000-0000-0000-000000000001
+@policyId = 00000000-0000-0000-0000-000000000002
+@vehicleId = 00000000-0000-0000-0000-000000000003
+@familyMemberId = 00000000-0000-0000-0000-000000000004
+@reminderId = 00000000-0000-0000-0000-000000000005
+@contactId = 00000000-0000-0000-0000-000000000006
+
+### Liveness
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### Current identity
+GET {{baseUrl}}/api/v1/identity/me
+Authorization: Bearer {{accessToken}}
+
+### Get my profile
+GET {{baseUrl}}/api/v1/profiles/me
+Authorization: Bearer {{accessToken}}
+
+### Create or update my profile
+PUT {{baseUrl}}/api/v1/profiles/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "displayName": "Example User",
+  "emailAddress": "example@example.test"
+}
+
+### List my document metadata
+GET {{baseUrl}}/api/v1/documents
+Authorization: Bearer {{accessToken}}
+
+### Create document metadata (not a file upload)
+POST {{baseUrl}}/api/v1/documents
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Example passport",
+  "category": "Identity"
+}
+
+### Get one of my documents
+GET {{baseUrl}}/api/v1/documents/{{documentId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete one of my documents
+DELETE {{baseUrl}}/api/v1/documents/{{documentId}}
+Authorization: Bearer {{accessToken}}
+
+### List my insurance policies
+GET {{baseUrl}}/api/v1/insurance-policies
+Authorization: Bearer {{accessToken}}
+
+### Create an insurance policy record
+POST {{baseUrl}}/api/v1/insurance-policies
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "policyName": "Example home cover",
+  "providerName": "Example provider",
+  "policyReference": "EXAMPLE-001",
+  "renewsAtUtc": "2027-01-15T00:00:00Z"
+}
+
+### Get one of my policies
+GET {{baseUrl}}/api/v1/insurance-policies/{{policyId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete one of my policies
+DELETE {{baseUrl}}/api/v1/insurance-policies/{{policyId}}
+Authorization: Bearer {{accessToken}}
+
+### List my vehicles
+GET {{baseUrl}}/api/v1/vehicles
+Authorization: Bearer {{accessToken}}
+
+### Create a vehicle record
+POST {{baseUrl}}/api/v1/vehicles
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Example car",
+  "make": "Example make",
+  "model": "Example model",
+  "year": 2024,
+  "registrationNumber": "EXAMPLE"
+}
+
+### Get one of my vehicles
+GET {{baseUrl}}/api/v1/vehicles/{{vehicleId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete one of my vehicles
+DELETE {{baseUrl}}/api/v1/vehicles/{{vehicleId}}
+Authorization: Bearer {{accessToken}}
+
+### List my family contacts
+GET {{baseUrl}}/api/v1/family/members
+Authorization: Bearer {{accessToken}}
+
+### Add a family contact record (does not send an invitation)
+POST {{baseUrl}}/api/v1/family/members
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "displayName": "Example family member",
+  "relationship": "Family",
+  "emailAddress": "family@example.test"
+}
+
+### Get one of my family contact records
+GET {{baseUrl}}/api/v1/family/members/{{familyMemberId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete one of my family contact records
+DELETE {{baseUrl}}/api/v1/family/members/{{familyMemberId}}
+Authorization: Bearer {{accessToken}}
+
+### List my reminders (no notifications are scheduled)
+GET {{baseUrl}}/api/v1/reminders
+Authorization: Bearer {{accessToken}}
+
+### Create a reminder record
+POST {{baseUrl}}/api/v1/reminders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Review example policy",
+  "dueAtUtc": "2027-02-01T12:00:00Z"
+}
+
+### Get one of my reminders
+GET {{baseUrl}}/api/v1/reminders/{{reminderId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete one of my reminders
+DELETE {{baseUrl}}/api/v1/reminders/{{reminderId}}
+Authorization: Bearer {{accessToken}}
+
+### List my emergency contacts
+GET {{baseUrl}}/api/v1/emergency-contacts
+Authorization: Bearer {{accessToken}}
+
+### Add an emergency contact record
+POST {{baseUrl}}/api/v1/emergency-contacts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "displayName": "Example contact",
+  "relationship": "Friend",
+  "phoneNumber": "+1 555 0100"
+}
+
+### Get one of my emergency contacts
+GET {{baseUrl}}/api/v1/emergency-contacts/{{contactId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete one of my emergency contacts
+DELETE {{baseUrl}}/api/v1/emergency-contacts/{{contactId}}
+Authorization: Bearer {{accessToken}}
+
+### List my recent audit events
+GET {{baseUrl}}/api/v1/audit-events?limit=50
+Authorization: Bearer {{accessToken}}

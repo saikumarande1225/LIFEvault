@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LifeVault.Api.Tests/LifeVault.Api.Tests.csproj" />
+  <Project Path="LifeVault.Api/LifeVault.Api.csproj" />
+</Solution>
